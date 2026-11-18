@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.10.0] - 2026-11-17
+
+### Added
+
+- Typing `:shortcut` in the message composer shows a short list of matching emojis. Arrow keys move the highlight, and Enter, Tab, or a click inserts the one you want.
+- Admins can register an integration that posts and reads as its own user. It can receive signed webhooks for new messages, or catch up by reading channel history. The reference is at `/developers`.
+
+### Changed
+
+- Upgrade runs `0008_integration_hub` (integration accounts, tokens, channel grants, and webhook deliveries).
+- In a channel set to Only mentions, the app badge counts a message only when it mentions you or quotes one of your messages. The channel list blinks while that mention or quote is still unread, including after a reload.
+- Editing a channel cannot drop an integration that is already a participant. Remove it by changing that integration's channel grants.
+
+### Fixed
+
+- A link written with its own label, such as `[google](https://example.com)`, keeps that label. A bare link still shows the address.
+- `@Name.` mentions that person and leaves the period as text. A display name that itself ends with a period still matches the whole name.
+
 ## [2.9.0] - 2026-10-17
 
 ### Added
