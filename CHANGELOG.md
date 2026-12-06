@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.11.0] - 2026-12-06
+
+### Changed
+
+- Upgrade runs `0009_push_subscription_endpoint` (one push subscription row per browser endpoint).
+
+### Fixed
+
+- Opening Richat saves this browser's current push subscription again, so notifications keep arriving after the phone's token changes. Settings shows push as enabled only when this browser has a subscription.
+- Scrolling up through message history stays steady while images, GIFs, and link previews load, and new link previews at the bottom keep the list scrolled to the end.
+
 ## [2.10.0] - 2026-11-17
 
 ### Added
