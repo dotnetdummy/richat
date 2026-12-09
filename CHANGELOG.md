@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.11.1] - 2026-12-08
+
+### Fixed
+
+- During a call, the device menus in the huddle header list microphones, speakers, and cameras, so you can switch without leaving the huddle.
+- A selected microphone is the one that opens. If echo cancellation, noise suppression, or automatic gain cannot be applied to it, Richat opens that microphone without them and tells you. Chrome's extra "Default - {device}" row is hidden when the real device is listed. Choosing a microphone while the speaker is still Default also selects that device's speaker.
+
 ## [2.11.0] - 2026-12-06
 
 ### Changed
