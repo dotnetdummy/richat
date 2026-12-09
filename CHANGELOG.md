@@ -7,6 +7,42 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-12-09
+
+### Added
+
+- Right-clicking messages, sidebar channels, or members on desktop opens native-style context menus (with quick reactions, quote, thread, copy, pin, edit, delete, channel notifications, mark as read, and mention actions) instead of the browser menu, while keeping native copy/paste/spellcheck inside inputs and text selections.
+- Clicking a member in the Members list opens a profile popover with their live status, role, and quick actions to message them, mention them, or copy their username.
+- Dropping files anywhere over the message list or thread panel attaches them to the composer with a full-pane drop overlay, and stray file drops no longer navigate away from the app.
+- Added a `System` appearance option in Settings that automatically follows your OS light/dark theme, a live offline/reconnecting status banner inside the chat shell, and dynamic window titles (`#channel — RICHAT` with unread count) paired with an unread/mention dot on the tab favicon.
+- Clicking your account pill in the bottom-left dock opens an account menu with quick access to Settings, Quick Switcher, Keyboard Shortcuts, and Sign out.
+
+### Changed
+
+- Controls now use the OS system font, sentence-case buttons and tabs, themed message links without visited-purple underlines, cleaner focus-visible rings, and locked overscroll/image-drag behavior so the desktop and mobile shells feel like an app rather than a web page.
+- Modernized the channel sidebar with flush alignment, compact uppercase collapsible section headers (with collapsed-section unread dots), `14px` rounded rows matching the Members panel, hover-reveal default notification icons, and row-shaped loading skeletons.
+- Redesigned Settings into a fixed-height two-column desktop window (`Profile`, `Appearance` with live theme preview cards, `Notifications` with compact single-line sound rows, `Voice & Video` with grouped toggle rows, and `About`) with a dirty-state save/reset footer.
+- Refined the sign-in screen into a compact centered card that fits above the fold without scrolling, added smooth transitions and explicit close (`×`) buttons across modals and search/switcher overlays, and tightened the message hover toolbar styling.
+- Direct-message channels now show the other person's avatar and live online/idle dot in the sidebar and channel header instead of `#`, unread channels use clean indicator dots and bold labels instead of flashing red animations, threads anchor cleanly at the top, and switching channels on mobile no longer pops up the virtual keyboard unexpectedly.
+- Sending, editing, deleting, pinning, and reacting to messages now update the UI optimistically with automatic rollback and an error toast if a request fails.
+
+### Fixed
+
+- Added `viewport-fit=cover` and aligned PWA manifest theme/background colors (`#0e0e0e` / `#0b0b0c`) so standalone iOS/desktop PWAs extend cleanly under safe areas without splash color flashes.
+- First-time visitors now get the full default sidebar (240px) and thread panel (400px) widths instead of collapsing to the minimum width when no saved width is in local storage.
+- Pressing `Escape` now closes open menus and context menus instead of being intercepted by the global mark-as-read shortcut.
+- Non-owner admins can no longer reset another admin's password, revoke another admin's sessions, or reach Better Auth's raw `/api/auth/admin/*` endpoints.
+- Link-preview SSRF checks now reject hex-normalized IPv4-mapped IPv6 addresses (such as `[::ffff:127.0.0.1]`), Steam OpenID callbacks validate `openid.return_to`, `openid.claimed_id`, and `errorCallbackURL`, and upload endpoints reject unauthorized or oversized requests before buffering.
+- The service worker clears cached private media when signed out and revalidates custom emojis in the background so re-uploaded emoji names update.
+- Richat Overlay now asks you to approve remote HTTPS sites in the overlay window before letting them connect for annotations or background voice keys.
+- Voice huddles and live updates now stay connected when navigating to `/admin` or `/developers`, and clean up media streams cleanly when signing out.
+- Huddle game highscores update live without broadcasting stale values or losing concurrent score writes, and failed sign-ups no longer consume single-use whitelist invites.
+- Switching channels or hovering sidebar links no longer repeats auth/provider lookups on every transition, webhook delivery sleeps when idle instead of polling Postgres every second, completed/failed webhook deliveries are pruned by retention, and media-pack ZIP export/import runs asynchronously without stalling live chat or voice.
+
+### Security
+
+- Updated runtime and framework dependencies (including `better-auth`, `@tanstack/react-start`, `zod`, `undici`, `ws`, `web-push`, and `emoji-picker-react`) to resolve known security advisories.
+
 ## [2.11.1] - 2026-12-08
 
 ### Fixed
