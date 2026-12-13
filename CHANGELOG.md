@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.1] - 2026-12-13
+
+### Fixed
+
+- Fixed messages occasionally failing to appear in channels until refreshing or switching channels: SSE reconnects now resync channel and message lists, incoming channel alerts invalidate stale cached message lists for closed channels, and open channels automatically catch up if a live delivery is missed.
+
 ## [3.1.0] - 2026-12-13
 
 ### Added
