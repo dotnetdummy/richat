@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-13
+
+### Added
+
+- Added profile customization in Settings → Profile: choose a built-in display font or upload a custom server font (`.woff2`, `.woff`, `.ttf`, `.otf`), set a solid or gradient username color, set a custom status (emoji + short message, also editable in one click from the bottom-left account menu), pick a gradient or uploaded profile card banner, add an animated or themed avatar frame, set a flair tag (supporting custom server emojis), choose a personal huddle entrance sound, and display earned top-3 mini-game leaderboard badges.
+- Added personal Appearance controls for UI accent color, message density (Comfortable / Compact), and a toggle to hide custom username styles, plus a Voice & Video toggle for member huddle entrance sounds.
+- Added Admin Media management for shared server custom fonts (`Fonts` tab in `/admin/media`) and storage accounting for custom fonts and profile banners in `/admin`.
+
+### Changed
+
+- Upgrade runs `0010_user_profile_customization`, `0011_user_banner`, and `0012_custom_fonts` (user profile customization fields, uploaded profile banners, and shared custom server fonts).
+- Redesigned the member profile popover with a compact banner header, overlapping framed avatar, and thought-bubble status, and removed the copy-username button.
+
 ## [3.0.1] - 2026-12-10
 
 ### Fixed
