@@ -1,11 +1,22 @@
 # Changelog
 
-All notable changes to RICHAT are documented in this file. Versions match the Docker image tags (`dotnetdummy/richat:<version>`).
+User-facing and operator-facing changes. The public copy lives in the [install repo](https://github.com/dotnetdummy/richat/blob/main/CHANGELOG.md).
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+## [3.3.0] - 2026-12-15
+
+### Added
+
+- Added Admin **Server** customization (`/admin/branding`) so operators can distinguish multiple Richat instances across desktop PWAs, browser tabs, and OS notifications: custom server name, optional short name (Dock / taskbar / Home Screen / push titles), sign-in description, custom icon upload (auto-generating favicons, Apple touch icon, dynamic iOS splash images, and 192/512/maskable PWA icons) plus a built-in monogram/emoji quick icon generator, server default accent color (presets or custom hex, overridable per user in Settings → Appearance), optional PWA window title bar tint (`theme_color`), and an optional sidebar header banner (presets, accent gradient, or uploaded image) with live multi-surface previews.
+
+### Changed
+
+- Served `/manifest.json` dynamically from the server with cache-busted icon URLs so installed desktop PWAs pick up custom server names, icons, and titlebar colors without rebuilding.
+- Upgrade runs `0013_server_branding` (`server_setting` and `server_asset` tables plus `server_changed` NOTIFY trigger).
 
 ## [3.2.0] - 2026-12-15
 
@@ -263,6 +274,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Trusted JWT login via a reverse-proxy header (`AUTH_TRUSTED_JWT_HEADER`). When that header is present, visitors are signed in automatically.
 
+### Changed
+
+- KLIPY GIF images are fetched by the server. Browsers load them from Richat instead of KLIPY's CDN, including in existing messages.
+
 ## [2.1.1] - 2026-09-08
 
 ### Added
@@ -288,12 +303,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - The local speaking ring now follows what you are sending (mute, push-to-talk, and push-to-mute), not raw mic level.
- 
+
 ## [2.0.1] - 2026-09-06
 
 ### Added
 
-- Short description of the app under `About` in settings. 
+- Short description of the app under `About` in settings.
 
 ## [2.0.0] - 2026-09-06
 
