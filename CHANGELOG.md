@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.4.0] - 2026-12-15
+
+### Added
+
+- Added full channel customization for private (and admin-managed public) channels: multi-line descriptions (now editable on private channels too), custom channel icons (native/custom server emojis, curated vector icons, or uploaded images), accent colors, channel banners (gradient presets or uploaded images), a clickable Channel Info popover (working on both desktop and mobile with clickable description links), an upgraded empty-channel welcome card, Quick Switcher icons and description search, Live Huddles custom channel icons, an optional per-channel "Allow all members to edit" toggle, Leave Private Channel for 3+ person group rooms, and personal pinned channels at the top of the sidebar.
+- Added a **Show user avatars in messages** toggle in Settings → Appearance → Display to display each member's avatar (with their avatar frame) beside chat messages with inline timestamps.
+
+### Changed
+
+- Upgrade runs `0014_channel_customization` (`channel.customization` JSONB column and `channel_asset` table for uploaded channel icons and banners).
+
 ## [3.3.0] - 2026-12-15
 
 ### Added
