@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.2.0] - 2026-12-15
+
+### Added
+
+- Added a collapsible **Live Huddles** hub at the top of the channel sidebar showing active huddles, private lock indicators, participant rosters, screen-share / watch-party badges, and one-click Join/Switch (with your own joined huddle minimized to a compact row), plus live huddle badges on collapsed channel sections, the mobile drawer button, and clickable live status in the Members list (`In #channel` / `In huddle with …`).
+- Added optional `DATABASE_MIGRATE_OWNER_ROLE` and `DATABASE_MIGRATE_RUNTIME_ROLE` environment variables so boot migrations can `SET ROLE` to the target owner role before applying DDL and grant table/sequence privileges on `public` and `auth` to the runtime role afterward.
+
+### Changed
+
+- Moved the unjoined channel huddle Join action exclusively into the highlighted live participant strip (removing the duplicate join button from the channel header while keeping the Start voice button when no huddle is active) and ensured unjoined viewers still see the participant strip when a huddle member has their camera on.
+
+### Fixed
+
+- Awaited engine startup and boot migrations in session authorization so the first request after an upgrade cannot query newly added tables before migrations finish.
+
 ## [3.1.1] - 2026-12-13
 
 ### Fixed
