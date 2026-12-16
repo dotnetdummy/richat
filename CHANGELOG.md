@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.6.1] - 2026-12-16
+
+### Changed
+
+- Restored consistent pointer (`hand`) cursors across interactive controls, including buttons, icon buttons, tabs, menus, channel and member rows, active huddles, voice/account docks, and settings navigation.
+
+### Fixed
+
+- Balanced vertical and horizontal padding on message rows and aligned the message hover action toolbar inset evenly on both axes.
+- Right-aligned channel list unread dots, huddle badges, and notification icons so default channels no longer leave empty space for hidden mute controls until hovered.
+- Removed the duplicate desktop left padding on the main chat pane so the left and right margins around the channel sidebar are evenly matched at 12px.
+
 ## [3.6.0] - 2026-12-16
 
 ### Changed
