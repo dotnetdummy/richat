@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.6.0] - 2026-12-16
+
+### Changed
+
+- Tightened the bottom spacing below the mobile message composer in channels and threads while the virtual keyboard is open.
+- Improved the mobile chat experience: sized the chat shell and modals/search dialogs to the live `visualViewport` height so the channel header stays pinned and modals stay clear of the keyboard, replaced the mobile channel drawer with an edge-swipeable drawer, added right-swipe dismissal for mobile threads, auto-dismissed the keyboard when scrolling up through message history, disabled sticky touch tooltips, and enlarged mobile composer touch targets (`44px` bar with `40×40px` action buttons).
+
+### Fixed
+
+- Fixed the reconnecting/offline status banner collapsing to zero height in the channel flex column and overlapping the top of the message feed and member list.
+- Scoped the channel header scroll shadow to the scrollable message column so it no longer casts across the member list or desktop thread panel.
+
 ## [3.5.1] - 2026-12-16
 
 ### Fixed
