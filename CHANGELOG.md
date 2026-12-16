@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.5.1] - 2026-12-16
+
+### Fixed
+
+- Fixed X.com / Twitter link previews failing with HTTP 403 by using the `Discordbot/2.0` crawler User-Agent for `x.com` and `twitter.com` and adding a `publish.x.com` oEmbed fallback for status URLs.
+- Stripped YouTube’s `?is=` share tracking parameter (along with host-scoped share trackers on Reddit, TikTok, and Spotify) from posted links while keeping those query parameters intact on unrelated domains.
+- Preserved URLs, query parameters, emoticon shortcuts, and custom emoji codes verbatim inside fenced code blocks (` ``` ` / `~~~`) and inline code spans (`` `...` ``) instead of converting them into Markdown links or emojis.
+- Mitigated iOS Home Screen PWA launches getting stuck on unhydrated skeleton screens: SSR HTML now sends `Cache-Control: no-store`, the service worker no longer precaches hashed JS/CSS bundles over immutable HTTP cache, an inline boot watchdog auto-reloads (or shows a tappable Reload bar) if hydration fails to complete, mobile SSR no longer renders the desktop permanent drawer or triggers `useMediaQuery` hydration mismatches, and hung list queries time out and recover faster.
+
+## [3.5.0] - 2026-12-16
+
+### Changed
+
+- Softened top and bottom scroll edges across the channel sidebar, message feed, and thread panel with scroll-aware edge fades, subtle header and bottom-bar shadows, and aligned 12px horizontal/vertical margins around the user settings dock and message composer.
+
+### Fixed
+
+- Fixed blurry/blotchy disabled rendering on the message composer Send icon and prevented a 2px composer height jump on the first keystroke.
+- Fixed huddle participant status badges (camera, screen share, mute, and soundboard ignore) rendering behind framed user avatars.
+- Fixed toast notification text and icons rendering dark instead of white on filled dark-mode toasts.
+- Fixed huddle presence detection so participants stay online while speaking and during a post-speech grace window (5 minutes unmuted, shortened to 1 minute when muted) and never appear offline while in a huddle.
+- Fixed the Admin → Server branding live preview highlighting the selected `#general` channel with the accent color instead of the sidebar's neutral grey selection style.
+
 ## [3.4.0] - 2026-12-15
 
 ### Added
