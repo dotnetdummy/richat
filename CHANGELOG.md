@@ -7,6 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.8.0] - 2026-12-17
+
+### Added
+
+- Added a touch-first reaction peek popover on mobile: tapping any reaction pill now opens an anchored popover listing who reacted (with emoji switcher tabs and an explicit `+1 React` / `Remove` button) instead of toggling blindly, while desktop keeps hover tooltips and single-click toggling.
+
+### Changed
+
+- Moved active huddle controls on mobile into a dedicated full-width live huddle strip directly below the channel header (with a tappable live timer/connection stats pill and evenly spaced mute, deafen, camera, entertainment, devices/share, and leave buttons) and collapsed the redundant `In huddle` drawer pill while viewing the active huddle channel, keeping the channel title and header actions readable without icon overlap.
+- Refreshed the mobile message actions bottom sheet with crisp bordered chrome (removing MUI's washed-out elevation overlay), a tinted message preview header with rounded quick-reaction tiles populated by your most frequently used native and server emojis (falling back to the defaults), and grouped inset action cards; desktop right-click quick reactions now use the same frequent emojis.
+- Refreshed the shared modal shell, Emoji picker, GIF picker, Voice Soundboard modal, and confirmation dialogs with matching `14px` bordered floating chrome, tinted headers with pill tabs and explicit close buttons, recessed action footers, seamless `emoji-picker-react` theming, Server emoji search, `4:3` touch-accessible GIF tiles, and subtle red styling for destructive confirmations.
+- Kept users' online presence active for 60 seconds after a focused channel tab loses focus before transitioning to idle (unread counts and push notifications still trigger immediately, and background tabs opened or reconnected unfocused remain idle).
+
+### Fixed
+
+- Hid emojis the current user has already reacted with from the message reaction emoji picker (both native and server emojis) and made `messages.addReaction` idempotent on duplicate inserts.
+
+## [3.7.0] - 2026-12-17
+
+### Added
+
+- Added a **Sign out other devices** action in Settings → Profile so users on any sign-in provider can revoke sessions on other browsers and phones while keeping the current device signed in; signed-out devices now redirect immediately to `/login` with a notice explaining they were signed out.
+- Added optional `SESSION_EXPIRES_DAYS` (default `30`, range `1–365`) and `SESSION_MAX_AGE_DAYS` (default `180`, `0` to disable) environment variables to configure sliding idle session duration and hard maximum session lifetime.
+
+### Changed
+
+- Improved push notification bodies: named channels and group DMs now include the sender's name, Markdown syntax is stripped, inline links shorten to their domain, and GIF-, media-, or link-only messages show concise summaries (e.g. `Alice sent a GIF`, `Alice sent an image`, `Alice shared a link (example.com)`) instead of raw Markdown and URLs.
+
+### Fixed
+
+- Fixed browser session cookies expiring 7 days after sign-in even for daily users: read-only session checks no longer consume Better Auth's sliding refresh without sending `Set-Cookie`, `authorize()` now forwards refreshed session cookies onto responses, long-lived PWA windows (including iOS Home Screen apps) periodically refresh their session cookie via `/api/auth/get-session`, and revoked sessions evict the in-memory session cache immediately.
+- Fixed client-side server function calls returning `403 Forbidden` over plain-HTTP LAN addresses by changing `Referrer-Policy` from `no-referrer` to `same-origin` (still stripping referrers on all cross-origin requests).
+
 ## [3.6.1] - 2026-12-16
 
 ### Changed

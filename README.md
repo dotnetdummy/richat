@@ -89,6 +89,8 @@ Put these in `.env`. See `.env.example`.
 | `AUTH_SECRET`                                         | Yes                                  | Session signing secret                                |
 | `APP_URL`                                             | Yes.                                 | Public origin of the app                              |
 | `AUTH_TRUSTED_ORIGINS`                                | No (defaults to `APP_URL`)           | Comma-separated allowed origins                       |
+| `SESSION_EXPIRES_DAYS`                                | No (default `30`, range `1–365`)     | Sliding session idle lifetime in days                 |
+| `SESSION_MAX_AGE_DAYS`                                | No (default `180`, `0` off)          | Hard maximum session age in days from sign-in         |
 | `STEAM_API_KEY`                                       | One login provider                   | Steam OpenID login                                    |
 | `AUTH_EMAIL_PASSWORD`                                 | One login provider                   | `true` enables email/password login                   |
 | `OAUTH2_CLIENT_ID` / `OAUTH2_CLIENT_SECRET`           | One login provider                   | Generic OAuth2 / OIDC login                           |
